@@ -1,7 +1,7 @@
 # CCIP504 · OS Workbench
 **Operating Systems and System Programming · Fall 2026**
 
-Submit your team's public project here through **one fork and one pull request per team**. Use the v2 project brief distributed in class for T01–T25, E26, the deadline announced by the instructor and the live demo.
+Submit your team's public project here through **one fork and one pull request per team**. The complete project brief is maintained in [`site/index.html`](site/index.html), covering T01–T25, E26, submission and the live demo. The website is not published until the instructor explicitly releases it.
 
 > This repository, forks and pull requests are public. Keep student numbers, names, private email addresses, personal work logs, E26 notes, secrets and local machine details out of commits and PRs. Check your Git author information before pushing. Keep the complete ZIP required by the brief for the private course submission channel.
 
@@ -36,3 +36,12 @@ git rev-parse HEAD
 - If any material cannot be shared publicly, contact the instructor privately before uploading it.
 
 [View team pull requests](https://github.com/bbyuksel/CCIP504-OS-Workbench-2026/pulls)
+
+## Instructor publication controls
+
+- [Release instructions](docs/RELEASE.md)
+- [Validate or publish workflow](../../actions/workflows/pages.yml)
+- Editing or pushing files does **not** publish the website.
+- Run the workflow with `validate` to check Pages configuration and prepare the exact deployment artifact without deployment.
+- Only an explicit run with `publish` from `main` deploys the website.
+

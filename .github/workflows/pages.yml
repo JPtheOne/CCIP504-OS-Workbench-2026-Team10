@@ -1,0 +1,59 @@
+name: Validate or publish course website
+'on':
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'validate checks and packages only; publish makes the website public'
+        type: choice
+        required: true
+        default: validate
+        options:
+          - validate
+          - publish
+permissions:
+  contents: read
+concurrency:
+  group: course-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'bbyuksel/CCIP504-OS-Workbench-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate guide
+        run: python3 scripts/validate_site.py
+      - name: Check browser script syntax
+        run: node --check build/site-script.js
+      - name: Check Pages configuration
+        uses: actions/configure-pages@v5
+      - name: Package only the static guide
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          retention-days: 1
+      - name: Record validation outcome
+        run: |
+          echo '### Guide validated and deployment artifact prepared' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Deployment runs only when operation=publish is explicitly selected.' >> "$GITHUB_STEP_SUMMARY"
+  deploy:
+    if: inputs.operation == 'publish' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish website (explicit operation only)
+        id: deployment
+        uses: actions/deploy-pages@v4

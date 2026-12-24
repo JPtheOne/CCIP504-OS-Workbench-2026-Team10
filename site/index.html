@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Workbench · CCIP504 · Kadir Has University</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:82px;scroll-behavior:smooth}body{margin:0;background:#f6f8fa;color:#172d42;font:16px/1.64 system-ui,sans-serif}a{color:#006d61;text-underline-offset:4px}button,input,.btn{font:600 14px system-ui;padding:11px 16px;border-radius:7px;border:1px solid #c9d5df;background:white;color:#16364c;cursor:pointer;text-decoration:none}button:hover,.btn:hover{background:#cdf7e7}button:focus-visible,a:focus-visible{outline:3px solid #f6a94e}header{background:#0b2439;color:#fff}footer,.wrap,.layout{max-width:1180px;margin:auto;padding:0 30px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px;border-bottom:1px solid #ffffff23}header a{color:#90f1d5;font-weight:600}.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:5%;padding:50px 0}.hero h1{font-size:clamp(36px,5.3vw,72px);font-weight:750;line-height:1.08;margin:12px 0;letter-spacing:-.055em}.hero p{color:#d1e0ec;font-size:19px;margin:0 0 23px}.hero .btn{display:inline-block;background:#8ce9ce;border:none}.label,small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.3px;color:#007464;text-transform:uppercase}.hero small{color:#8ce9ce}.diagram{width:100%;font:14px monospace}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:50px;padding-top:32px}nav{position:sticky;top:28px;align-self:start}nav a{display:block;padding:9px 0;font-size:14px;font-weight:600;text-decoration:none;color:#50647a}nav a:hover,nav a.active{color:#007766;text-decoration:underline}nav input{width:100%;margin:18px 0 8px;cursor:text}.section{padding:12px 0 32px;border-bottom:1px solid #cddae3;margin-bottom:24px}h2,h3{letter-spacing:-.025em;line-height:1.24}h2{font-size:31px;margin:6px 0 18px}h3{font-size:21px;margin:28px 0 10px}p{margin:10px 0}strong{color:#113c54}.scroll{overflow:auto;margin:18px 0;border:1px solid #dce4e9;border-radius:10px}table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}th,td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid #dfe6eb}th{background:#e6eff3;color:#23465d;font-size:13px}td:first-child{color:#006c60;font-weight:650;min-width:95px}.tests td:first-child{min-width:65px;font-family:monospace;font-size:16px}.tests td:nth-child(2){width:39%}tr:last-child td{border:none}tr:target, tr.hit{background:#fff2c6}.notice{background:#e1f4ee;padding:14px 18px;border-left:4px solid #007563;border-radius:4px}li{padding:5px 0}code{overflow-wrap:anywhere}footer{padding:30px;font-size:14px}#tools{background:#fff1c9;color:#442e0c;padding:9px;text-align:center;font-size:13px}#tools button{margin:3px;padding:7px 11px}.editing [contenteditable]{outline:1px dashed #eca340;outline-offset:1px}.editing [contenteditable]:focus{outline:3px solid #e2871f}#results a{font:14px system-ui;padding:5px}#results{max-height:32vh;overflow:auto}#tools:not([hidden]){position:sticky;top:0;z-index:3}
+@media(max-width:800px){.hero,.layout{display:block}.hero{padding:26px 0}.diagram{max-width:380px;margin:20px auto 0;display:block}nav{position:static}nav a{display:inline-block;margin-right:14px}.wrap,footer,.layout{padding-left:17px;padding-right:17px}td,th{padding:10px;font-size:14px}h2{font-size:26px}.tests thead{display:none}.tests tr,.tests td{display:block;width:100%!important;border:none}.tests tr{border-bottom:1px solid #cddae3;padding:8px}.tests td{padding:4px}.tests td:last-child:before{content:'Evidence · ';font-weight:700}}
+@media print{nav,#tools,.btn,.diagram,header a{display:none!important}.hero,.layout{display:block;padding:0}header,body,.hero p,.hero small{background:white;color:black}.hero h1{font-size:32px}.scroll{overflow:visible}tr,h3,h2{break-inside:avoid}h2,h3{break-after:avoid}td,th,body{font-size:10pt;padding:5px}.section{padding:0}}
+</style></head>
+<body><div id="tools" hidden lang="tr">Yerel taslak · Değişiklikleri saklamak için yeni kopyayı indirin. <button id="edit">Metni düzenle</button><button id="save">Güncel HTML’yi indir</button></div>
+<header id="top"><div class="wrap"><b>Kadir Has University &nbsp; / &nbsp; CyberMACS</b><a href="https://github.com/bbyuksel/CCIP504-OS-Workbench-2026">Course repository ↗</a></div>
+<div class="wrap" style="display:block;padding-top:0;padding-bottom:0"><div class="hero"><div><small>CCIP504 &nbsp; / &nbsp; Fall 2026 &nbsp; / &nbsp; Term project</small><h1>OS Workbench</h1><p>Concurrent Job Processing Platform</p><a class="btn" href="#overview">Read the brief ↓</a></div>
+<svg class="diagram" viewBox="0 0 410 172" role="img" aria-label="Example with three jobs waiting and three running"><g fill="#b6cce0"><text x="8" y="21">WAITING  /  03</text><text x="270" y="21">RUNNING  /  03</text></g><path d="M158 93H222V51H264M222 93H264M222 93V135H264" stroke="#72cbb8" fill="none" stroke-width="2"/>
+<g fill="#1b3e57" stroke="#55778b"><rect x="8" y="74" width="45" height="38" rx="6"/><rect x="60" y="74" width="45" height="38" rx="6"/><rect x="112" y="74" width="45" height="38" rx="6"/></g><text fill="white" x="18" y="98">J06</text><rect x="264" y="34" rx="6" width="140" height="34" fill="#91e8ca"/><text fill="#0b2439" x="281" y="56">W1  ·  J01</text><text fill="white" x="70" y="98">J05</text><rect x="264" y="76" rx="6" width="140" height="34" fill="#91e8ca"/><text fill="#0b2439" x="281" y="98">W2  ·  J02</text><text fill="white" x="122" y="98">J04</text><rect x="264" y="118" rx="6" width="140" height="34" fill="#91e8ca"/><text fill="#0b2439" x="281" y="140">W3  ·  J03</text></svg></div></div></header>
+<div class="layout"><nav><small>On this page</small><a href="#overview">01 &nbsp; Project brief</a><a href="#queue">02 &nbsp; T01–10 · Queue</a><a href="#resources">03 &nbsp; T11–18 · Resources</a><a href="#experiments">04 &nbsp; T19–25 · E26</a><a href="#presentation">05 &nbsp; Demo & grading</a><a href="#submission">06 &nbsp; GitHub submission</a><input id="search" type="search" aria-label="Find a test" placeholder="Find a test, e.g. T15"><div id="results" aria-live="polite"></div><button id="print">Print guide</button></nav><main><section class="section" id="overview"><small>01 / Project brief</small><h2>Project brief</h2><p class="notice">Submission deadline and presentation date will be announced by the instructor. All dates use Istanbul time.</p><p><strong></strong>Build a service that accepts more work than it can run at once. When six requests arrive and only three workers are available, which jobs start first? Where do the others wait? Show the answers on a live dashboard backed by real execution.</p>
+<div class="scroll"><table class="data"><thead><tr><th>Project format</th><th>What to plan for</th></tr></thead><tbody>
+<tr><td>Team</td><td>3–4 students. Each member presents part of the running system.</td></tr>
+<tr><td>Work session</td><td>At least 120 minutes of hands-on work per student before the demo. Allow additional time to complete and verify the full implementation.</td></tr>
+<tr><td>Presentation</td><td>10–12 minutes per team. A live browser demo on localhost is sufficient.</td></tr>
+<tr><td>Tools</td><td>Any language, framework or platform. AI tools are fully permitted. Describe their use and verify the results yourselves.</td></tr>
+</tbody></table></div><h3>What you will demonstrate</h3><p><strong>1   Follow a job.  </strong>Submit CPU, file, timed wait and child-process jobs. Show each job moving through a bounded queue into a worker thread and ending with a result or an error.</p>
+<p><strong>2   Compare runs.  </strong>Change the worker count and scheduling policy. Use the event log to show how these choices affect dispatch order, waiting time and throughput.</p>
+<p><strong>3   Handle failures.  </strong>Keep shared data consistent, handle a failed child process and shut down without losing accepted work.</p>
+<h3>First working session  /  150 minutes</h3><div class="scroll"><table class="data"><thead><tr><th>Elapsed time</th><th>Team activity</th><th>Evidence to keep</th></tr></thead><tbody>
+<tr><td>0–25 min</td><td>Define job states and limits.</td><td>Architecture sketch and job schema</td></tr>
+<tr><td>25–75 min</td><td>Connect the queue and workers.</td><td>Live trace with overlapping jobs</td></tr>
+<tr><td>75–110 min</td><td>Exercise shared data and IPC.</td><td>Counter, file records and child output</td></tr>
+<tr><td>110–135 min</td><td>Run tests and repeat benchmarks.</td><td>Test export and comparison table</td></tr>
+<tr><td>135–150 min</td><td>Review failures and rehearse.</td><td>One finding per team member</td></tr>
+</tbody></table></div><h3>Assessment is open in advance</h3><p><strong></strong>This guide covers all 25 tests and individual task E26. There are no hidden tests or oral quiz questions. Your team runs the demonstration independently.</p>
+</section><section class="section" id="queue"><small>02 / Scheduling</small><h2>From submission to dispatch</h2><p><strong></strong>Provide a submission form, a live queue and worker view, and a Test Center. The Test Center must run each published case separately or in sequence and export the observed results. Use real backend events for all views.</p>
+<h3>Execution rules</h3><p><strong>Job history.  </strong>Assign each accepted job a unique ID. Record type, parameters, priority, worker ID, submission, start and finish times, and result or error. Use the states Queued, Running, Completed and Failed. Record rejections separately.</p>
+<p><strong>Worker pool.  </strong>Use a configurable pool of worker threads. Queue capacity counts waiting jobs only. Workers block while idle. Protect queue operations and shared state. Change settings between runs with no unfinished jobs.</p>
+<p><strong>Dispatch.  </strong>Support first-come, first-served (FCFS) and non-preemptive priority scheduling. Lower numbers have higher priority. Break ties by arrival order. Never interrupt a running job to dispatch a higher-priority job.</p>
+<h3>T01–T10   /   Queue and scheduling</h3><p><strong></strong>Start each test with a clean run, FCFS, one worker and 20 waiting slots unless specified. W(n) waits for n milliseconds. A test gate pauses dispatch or holds an active job until you release it. Use W(100) for unspecified waits.</p>
+<div class="scroll"><table class="tests"><thead><tr><th>ID</th><th>Action</th><th>Pass condition and evidence</th></tr></thead><tbody>
+<tr id="T01"><td>T01</td><td>Submit W(250).</td><td>One ID passes through Queued and Running to Completed. Timestamps are ordered.</td></tr>
+<tr id="T02"><td>T02</td><td>Submit W(−1), then W(100).</td><td>Reject the negative value with a reason. Only the valid job enters the queue and completes.</td></tr>
+<tr id="T03"><td>T03</td><td>Submit 20 jobs of type W(50).</td><td>All 20 accepted IDs are distinct and each has one terminal record.</td></tr>
+<tr id="T04"><td>T04</td><td>Run six W(300) jobs on one worker.</td><td>All six finish. Peak running count is 1 and no execution intervals overlap.</td></tr>
+<tr id="T05"><td>T05</td><td>Run six W(300) jobs on three workers.</td><td>Peak running count reaches 3 and never exceeds it. All six finish.</td></tr>
+<tr id="T06"><td>T06</td><td>Set capacity to 2. Hold one running job, then submit three more waits.</td><td>Two jobs queue. Reject the third with a queue-full reason. Release the gate and finish all three accepted jobs.</td></tr>
+<tr id="T07"><td>T07</td><td>Leave the pool idle for 3 seconds, then submit W(100).</td><td>Show a blocking wait in the trace or debugger and a wake-up on arrival. No polling loop.</td></tr>
+<tr id="T08"><td>T08</td><td>Use 100 slots. Two clients each send 50 tagged W(10) jobs concurrently.</td><td>Match all 100 distinct client tags to 100 completions. No job is lost or executed twice.</td></tr>
+<tr id="T09"><td>T09</td><td>Hold dispatch. Queue A, B, C in order with priorities 3, 1, 2. Release.</td><td>FCFS starts A, B, C. Show the dispatch log, including priorities.</td></tr>
+<tr id="T10"><td>T10</td><td>Use priority mode. Hold A at priority 3. Queue B, C, D at priorities 2, 1, 1. Release A.</td><td>A finishes first. Dispatch C, D, B in that order. C precedes D because it arrived earlier.</td></tr>
+</tbody></table></div></section><section class="section" id="resources"><small>03 / Resources</small><h2>Shared state and recovery</h2><p><strong></strong>Use a dedicated temporary folder and synthetic inputs. Run a fixed helper program for child jobs. Pass data through a pipe or another interprocess communication (IPC) channel. Keep the child PID, response and exit status in the trace.</p>
+<h3>T11–T18   /   Concurrency, resources and shutdown</h3><p><strong></strong>Use three workers and 100 waiting slots unless specified. Clear counters and result files before each test. For T11–T13, ensure that at least two workers participate.</p>
+<div class="scroll"><table class="tests"><thead><tr><th>ID</th><th>Action</th><th>Pass condition and evidence</th></tr></thead><tbody>
+<tr id="T11"><td>T11</td><td>Run 10 CPU jobs. Each increments the same shared counter 10,000 times. Repeat the run three times.</td><td>Start at zero each time. The final value is 100,000 in all three runs. Identify the atomic operation or lock protecting the update.</td></tr>
+<tr id="T12"><td>T12</td><td>Submit 30 file jobs. Each appends one JSON line containing its ID and the text “OK” to the same file.</td><td>Parse the file after completion. Exactly 30 valid records match the accepted IDs, with no missing, duplicated or mixed lines.</td></tr>
+<tr id="T13"><td>T13</td><td>Launch two jobs together. One requests resources A then B, the other B then A. Hold both for 50 ms. Repeat 10 times.</td><td>Always acquire locks in the same global order. Log acquisition and release. Both jobs finish in every round within 5 seconds per round.</td></tr>
+<tr id="T14"><td>T14</td><td>Send the integers 7 and 5 to a child process and read its sum over IPC.</td><td>Show distinct parent and child PIDs, reply 12 and exit code 0. The parent collects the child’s status.</td></tr>
+<tr id="T15"><td>T15</td><td>Make the helper exit with code 2. Then run the T14 request again.</td><td>Only the first job fails. Record its exit code, release its resources and return 12 for the next job without restarting the service.</td></tr>
+<tr id="T16"><td>T16</td><td>Set a budget of 4 logical units. Hold a 3-unit job. Submit a 2-unit job and a 5-unit job. Release the first job.</td><td>The 2-unit job waits, then runs. Reject the 5-unit request as impossible. Usage stays between 0 and 4 and returns to 0.</td></tr>
+<tr id="T17"><td>T17</td><td>Run the benchmark below with 1, 2 and 4 workers. Repeat each setting three times.</td><td>Export nine raw runs and one summary row per setting. Each run completes the same 12 jobs. Explain one measured difference.</td></tr>
+<tr id="T18"><td>T18</td><td>With one worker, hold one job running and queue two. Request graceful stop, submit another job, then release.</td><td>Reject the new job. Drain all three accepted jobs, join workers and close files. Show zero waiting and running jobs in the final log.</td></tr>
+</tbody></table></div><h3>Benchmark protocol for T17</h3><p><strong></strong>Preload 12 W(250) jobs under FCFS. Start timing when you release dispatch and stop at the last completion. Keep the machine and queue capacity fixed. Use a monotonic clock.</p>
+<p><strong></strong>For each run, report elapsed seconds, throughput (12 ÷ elapsed seconds) and mean queue wait in milliseconds (start time minus dispatch release, averaged over 12 jobs). Report the median of each metric across the three runs per setting.</p>
+<p><strong>Sanity check.  </strong>With two workers, six ideal waves of 250 ms take 1.5 seconds, or 8 jobs/s. Use your measured values. This workload demonstrates overlapping waits and cannot establish CPU speedup.</p>
+</section><section class="section" id="experiments"><small>04 / Experiments</small><h2>Experiments and individual work</h2><p><strong></strong>Allow extra time after the first session. Add T19–T25 to the Test Center. Save inputs, observations and outcomes. Enable intentionally faulty behavior only in isolated experiments.</p>
+<div class="scroll"><table class="tests"><thead><tr><th>ID</th><th>Experiment</th><th>Required evidence</th></tr></thead><tbody>
+<tr id="T19"><td>T19</td><td>Race condition</td><td>Two threads increment a counter 100 times each. Use barriers to force both to read the same old value in the unlocked run. Show lost updates. Repeat with a lock and obtain 200.</td></tr>
+<tr id="T20"><td>T20</td><td>Deadlock</td><td>Request A and B in opposite orders. Synchronize after the first lock, then use a 200 ms timeout on the second to break circular wait. Show both jobs finishing under a common lock order.</td></tr>
+<tr id="T21"><td>T21</td><td>Scaling</td><td>Repeat T17 with 1, 2, 4 and 8 workers. Show 12 raw runs and four median rows. Explain why eight workers may yield less than eightfold speedup.</td></tr>
+<tr id="T22"><td>T22</td><td>CPU vs file I/O</td><td>Use 12 jobs, 1 and 4 workers, three trials each. Compare 10,000 locked increments per job with 12 cycles of writing, syncing and reading back 4 KiB per job. Report elapsed and process CPU time.</td></tr>
+<tr id="T23"><td>T23</td><td>Memory budget</td><td>Hold 6 MiB of an 8 MiB simulated budget. A 4 MiB job waits and a 9 MiB request is rejected. Release the first job. The waiting job completes and usage returns to zero.</td></tr>
+<tr id="T24"><td>T24</td><td>Fault injection</td><td>Submit success, error, success twice. Verify four sums of 12 and two exits with code 2. Resource usage returns to zero.</td></tr>
+<tr id="T25"><td>T25</td><td>Resource monitor</td><td>Run 90 CPU jobs of 10,000 increments with three workers. Sample process CPU percentage and resident memory (RSS) in MiB before, during and after the workload. Include timestamps.</td></tr>
+</tbody></table></div><h3 id="E26">E26   /   One experiment per student</h3><p><strong></strong>Each member chooses a different case from T19–T25. Change one factor and take two measurements. Submit a personal note with your name, prediction, controlled conditions, two values with units, trace location, interpretation and one limitation. Include it in the team package and explain your finding in 30 seconds during the demo.</p>
+<h3>Working independently</h3><p><strong></strong>Run locally. T23 enforces a logical limit. T25 measures actual process memory. Resolve technical choices within your team. Use the shared course channel for ambiguous requirements only.</p>
+</section><section class="section" id="presentation"><small>05 / Assessment</small><h2>Live presentation</h2><p><strong></strong>Open the application before your slot. Keep a local copy ready in case the network fails. You may use slides for the architecture or benchmark, but the main evidence is the running application.</p>
+<h3>Run the demo in 10–12 minutes</h3><div class="scroll"><table class="data"><thead><tr><th>Time</th><th>What the audience should see</th></tr></thead><tbody>
+<tr><td>0–2 min</td><td>Introduce the team and trace one job from the form to the worker and result. Point out where the queue and shared data live.</td></tr>
+<tr><td>2–5 min</td><td>Run T05 and T06. Show the peak worker count and the rejected request. Compare the dispatch logs for T09 and T10.</td></tr>
+<tr><td>5–8 min</td><td>Show the T13 lock trace. Run T15 live and show the failed child followed by a successful request. Identify the IPC channel.</td></tr>
+<tr><td>8–10 min</td><td>Open the full test export and T17 results. Explain one observed difference using actual numbers. Run T18 last.</td></tr>
+<tr><td>10–12 min</td><td>Each member has 30 seconds to explain their contribution and E26 finding.</td></tr>
+</tbody></table></div><h3>Submit one ZIP per team</h3><p><strong>Source and README.  </strong>Include names, time spent per person, contributions, source code, dependencies, helper program, test inputs and exact commands to start, test, reset and stop the system. Include a local URL or equivalent launch instructions.</p>
+<p><strong>Test evidence.  </strong>Export CSV or JSON with test ID, settings, input, expected result, observed result, pass/fail and trace reference. Keep failed cases visible. Include the nine benchmark runs and the three summary rows.</p>
+<p><strong>Technical report.  </strong>In 1–2 pages, include an architecture diagram, your synchronization choices, the benchmark comparison and one limitation. Briefly record how AI was used and how you checked its output, if applicable.</p>
+<h3>Grading   /   100 points</h3><div class="scroll"><table class="data"><thead><tr><th>Criterion</th><th>Allocation</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Core tests</td><td>2 each for T01–T10 and T18. 3 each for T11–T16.</td><td>40</td></tr>
+<tr><td>Analysis and report</td><td>T17 data and interpretation 6, setup and technical report 4.</td><td>10</td></tr>
+<tr><td>Experiments</td><td>4 each for T19–T25. Behavior 2, measurement and trace 2.</td><td>28</td></tr>
+<tr><td>Individual work</td><td>E26 prediction and method 3, values and trace 5, interpretation and limitation 4.</td><td>12</td></tr>
+<tr><td>Presentation</td><td>Live demo 5, clear dashboard and individual explanations 5.</td><td>10</td></tr>
+</tbody></table></div><p><strong></strong>Each student receives the shared team score (88) plus their own E26 score (12).</p>
+</section><section class="section" id="submission"><small>06 / Delivery</small><h2>GitHub submission</h2>
+<p class="notice">The course repository and forks are public. Keep personal data, student numbers, names, private emails, individual notes, credentials and unsanitized logs out of files, commit metadata and pull requests.</p>
+<h3>One public pull request per team</h3>
+<ol><li>One member creates a fork of the course repository. Work together in that fork.</li>
+<li>Create a branch such as <code>team-01</code>. Replace 01 with your assigned team number.</li>
+<li>Place your project under <code>submissions/team-01/</code>. Include source, dependencies, the helper, test inputs, setup instructions and sanitized evidence. Leave other paths unchanged.</li>
+<li>Push to your fork. Select Contribute → Open pull request. Target the course repository’s main branch. Use the title <code>[Team 01] OS Workbench</code> and complete the checklist.</li>
+<li>Leave the pull request open. Push revisions to the same branch. Record its URL and the final commit SHA in your private ZIP.</li></ol>
+<h3>One private ZIP per team</h3>
+<p>Use the private course submission channel for the complete package described above. Include the technical report, individual E26 notes, names, time records and contributions. Contact the instructor privately if any material cannot be shared publicly.</p>
+<a class="btn" href="https://github.com/bbyuksel/CCIP504-OS-Workbench-2026">Open repository ↗</a> <a href="https://github.com/bbyuksel/CCIP504-OS-Workbench-2026/pulls">View pull requests ↗</a></section>
+</main></div><footer>CCIP504 · Operating Systems and System Programming &nbsp; / &nbsp; Dr. Beyazıt Bestami Yüksel &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></footer>
+<script>
+const by=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+by('print').onclick=()=>window.print();
+by('search').oninput=()=>{
+ const q=by('search').value.toLowerCase().trim(), out=by('results');out.replaceChildren();
+ for(const tr of all('tr[id],#E26')){
+ const hit=q.length>0&&tr.textContent.toLowerCase().includes(q);
+ tr.classList.toggle('hit',hit);
+ if(hit){const a=document.createElement('a');a.href='#'+tr.id;a.textContent=tr.id;out.append(a)}
+ }
+ if(q&&!out.childNodes.length)out.textContent='No matching test';
+};
+if(location.protocol==='file:'){
+ by('tools').hidden=false;
+ let dirty=false;
+ const fields='h1,h2,h3,p,td,th,li,header small';
+ by('edit').onclick=()=>{
+ const editing=document.body.classList.toggle('editing');
+ all(fields).forEach(el=>editing?el.setAttribute('contenteditable','plaintext-only'):el.removeAttribute('contenteditable'));
+ by('edit').textContent=editing?'Düzenlemeyi bitir':'Metni düzenle';
+ };
+ document.addEventListener('input',ev=>{if(ev.target.isContentEditable)dirty=true});
+ window.addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}});
+ by('save').onclick=()=>{
+ if(document.body.classList.contains('editing'))by('edit').click();
+ by('search').value='';by('search').oninput();
+ by('tools').hidden=true;
+ const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+ by('tools').hidden=false;
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='index.html';link.click();dirty=false;
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ };
+}
+</script></body></html>
