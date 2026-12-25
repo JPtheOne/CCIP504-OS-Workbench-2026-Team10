@@ -21,7 +21,7 @@ button.primary{background:var(--main);color:var(--card)}button:disabled{opacity:
 #lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.lane,.job{border:1px solid var(--line);border-radius:6px;padding:8px;overflow-wrap:anywhere}
 .lane.busy{border:2px solid var(--busy);padding:7px}.lane b,.job b{display:block}#queue{display:flex;flex-wrap:wrap;gap:8px}small,.soft{color:var(--soft)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--soft);font-weight:600}
-.scroll{max-height:300px;overflow:auto}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+#tests td:nth-child(-n+2),th{white-space:nowrap}.scroll{max-height:300px;overflow:auto}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
 #message{min-height:22px;margin:8px 0 0}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:12px}.two{grid-template-columns:1fr}}
 </style>
@@ -77,7 +77,7 @@ for(const b of document.querySelectorAll("[data-post]"))b.onclick=async()=>{if(a
 for(const b of document.querySelectorAll("[data-export]"))b.onclick=()=>location.href="/api/export?format="+b.dataset.export;
 $("all").onclick=()=>post("/api/tests/run");
 const ms=(a,b)=>((b-a)*1000).toFixed(1);
-let testKey="";
+let testKey="",configKey="";
 function draw(s){
  const c=s.config;$("view").textContent=s.view;
  $("summary").textContent=`${c.workers} worker${c.workers>1?"s":""} · ${c.policy==="fcfs"?"FCFS":"Priority"} · budget ${s.budget.used}/${s.budget.total} · counter ${s.counter} · ${s.held} held`+(c.stopped?" · stopped":c.stopping?" · stopping":c.paused?" · dispatch paused":"");
@@ -86,6 +86,7 @@ function draw(s){
  $("queue").replaceChildren(...(s.queued.length?s.queued.map(j=>{const d=el("div",null,"job");d.append(el("b",j.id+" "+j.type),el("small",`priority ${j.priority}${j.client_tag?" · "+j.client_tag:""}`));return d}):[el("span","No jobs waiting","soft")]));
  $("done").replaceChildren(...[...s.completed,...s.failed].sort((a,b)=>b.finished_at-a.finished_at).slice(0,100).map(j=>row([j.id+(j.client_tag?" "+j.client_tag:""),j.type,j.worker_id,`${ms(j.submitted_at,j.started_at)} / ${ms(j.started_at,j.finished_at)}`,el("span",j.error??j.result,j.error?"bad":"ok")])));
  $("rejected").replaceChildren(...s.rejections.slice().reverse().slice(0,100).map(r=>row([r.client_tag??"none",r.reason])));
+ const ck=[c.workers,c.capacity,c.policy].join();if(s.interactive&&ck!==configKey){configKey=ck;$("workers").value=c.workers;$("capacity").value=c.capacity;$("policy").value=c.policy}
  const t=s.tests,results=Object.values(t.results),key=JSON.stringify([t.running,t.results]);
  if(key!==testKey){testKey=key;
   $("testStatus").textContent=t.running?`Running ${t.running}...`:results.length?`${results.filter(r=>r.passed).length} passed, ${results.filter(r=>!r.passed).length} failed, ${t.ids.length-results.length} not run`:"No tests run yet";
