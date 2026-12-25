@@ -42,13 +42,22 @@ jobs. They are stored separately as `Rejection` records.
 
 ## Job types
 
-| Type | Params |
+| Type | Params | Action |
+| --- | --- | --- |
+| wait | ms | Wait |
+| counter | increments | Increment the shared counter |
+| file | text | Append one JSON line to a shared file |
+| file_io | cycles, bytes | Write, sync and read back a block |
+| child | a, b | Add two integers in a child process |
+| fail | none | Run the child helper with `FAIL_MODE=1`, so it exits with code 2 |
+
+Every type also accepts these optional params:
+
+| Param | Meaning |
 | --- | --- |
-| wait | ms |
-| counter | increments |
-| file | text |
-| child | a, b |
-| fail | none |
+| units | Budget units held while the job runs |
+| locks | List of lock names (`A`, `B`) held while the handler runs |
+| gate | Name of a gate where the running job waits until it is released |
 
 ## Defaults
 
@@ -58,20 +67,11 @@ jobs. They are stored separately as `Rejection` records.
 | Waiting slots | 20 (running jobs do not count) |
 | Policy | FCFS (`"fcfs"`) |
 
-## Open questions
+## Rejection rules
 
-Decide these as a team before implementing module logic.
+A submission is rejected, with a recorded reason, in these cases:
 
-1. T13, T16 and T23 need jobs that request locks or budget units, but no job type
-   has parameters for them. Proposal: optional `units` and `locks` on `wait`.
-2. How does a job activate `FAIL_MODE=1` in the child helper for T15 and T24, given
-   that `child` only accepts `a` and `b`?
-3. T22 needs file jobs that run 12 cycles of writing, syncing and reading back
-   4 KiB. The `file` type only appends one line.
-4. How does a test hold one running job (T06, T10, T16, T18)? `pause_dispatch` only
-   stops new dispatches.
-5. What is the type of the shared counter, and where does its lock live?
-6. How does `UnitBudget.acquire` signal an impossible request?
-7. `Server` and `Scheduler` have no parameter for their collaborators
-   (scheduler and Test Center for `Server`, `JobContext` for `Scheduler`).
-8. What does `submit` raise after a graceful stop is requested (T18)?
+- The type or a parameter is invalid, for example a negative wait.
+- The job asks for more units than the total budget.
+- All waiting slots are in use.
+- A graceful stop was requested.
