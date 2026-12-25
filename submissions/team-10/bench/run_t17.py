@@ -16,10 +16,22 @@ and cannot establish CPU speedup.
 Output: nine raw runs and one summary row per setting, in bench/results/.
 """
 
+import json
+import sys
+from pathlib import Path
 
-def main() -> None:
-    raise NotImplementedError
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src.testcases import register_all  # noqa: E402
+from src.testcenter import TestCenter  # noqa: E402
+
+
+def main() -> int:
+    result = register_all(TestCenter(ROOT / "bench" / "results")).run(["T17"])[0]
+    print(json.dumps(result, indent=2))
+    return 0 if result["passed"] else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
