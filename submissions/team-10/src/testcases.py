@@ -356,13 +356,17 @@ def t15(c: CaseContext) -> dict:
     usage = p.ctx.budget.usage()
     good = p.scheduler.submit("child", {"a": 7, "b": 5, "units": 1})
     finish(p)
-    codes = [e["exit_code"] for e in events(p, "child_exited")]
+    exits = events(p, "child_exited")
+    codes = [e["exit_code"] for e in exits]
+    failure_stderr = next(e["stderr"] for e in exits if e["exit_code"] == 2)
     return outcome(config(3, 100, budget=4), "Failing helper, then child job with 7 and 5",
                    "Only the first job fails with code 2; the next returns 12",
                    {"exit_codes": codes, "first": bad.state.value, "first_error": bad.error,
-                    "usage_after_failure": usage, "second": good.state.value,
+                    "failure_stderr": failure_stderr, "usage_after_failure": usage,
+                    "second": good.state.value,
                     "second_reply": good.result},
-                   codes == [2, 0] and bad.state is JobState.FAILED and usage == 0
+                   codes == [2, 0] and bool(failure_stderr)
+                   and bad.state is JobState.FAILED and usage == 0
                    and good.result == 12 and p.ctx.budget.usage() == 0)
 
 
@@ -615,8 +619,10 @@ def fault_mix(p: Platform, types: list[str]) -> dict:
             for t in types]
     began = clock()
     finish(p)
-    codes = [e["exit_code"] for e in events(p, "child_exited")]
+    exits = events(p, "child_exited")
+    codes = [e["exit_code"] for e in exits]
     return {"sums_of_12": sum(j.result == 12 for j in jobs), "exits_with_2": codes.count(2),
+            "failure_diagnostics": [e["stderr"] for e in exits if e["exit_code"] == 2],
             "states": [j.state.value for j in jobs], "usage_final": p.ctx.budget.usage(),
             "elapsed_ms": round((clock() - began) * 1000, 1)}
 
@@ -629,6 +635,8 @@ def t24(c: CaseContext) -> dict:
                    "Four sums of 12, two exits with code 2, usage back to 0", observed,
                    observed["states"] == ["completed", "failed", "completed"] * 2
                    and observed["sums_of_12"] == 4 and observed["exits_with_2"] == 2
+                   and len(observed["failure_diagnostics"]) == 2
+                   and all(observed["failure_diagnostics"])
                    and observed["usage_final"] == 0)
 
 

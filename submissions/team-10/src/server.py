@@ -66,7 +66,8 @@ class Server:
             raise ValueError("the server binds to 127.0.0.1 only")
         handler = type("Handler", (_Handler,), {"app": self, "port": port})
         self._http = _HTTPServer((host, port), handler)
-        print(f"OS Workbench: http://{host}:{port}  (stop with Ctrl+C or: python -m src stop)",
+        handler.port = self._http.server_address[1]
+        print(f"OS Workbench: http://{host}:{handler.port}  (stop with Ctrl+C or: python -m src stop)",
               flush=True)
         try:
             self._http.serve_forever()
@@ -217,11 +218,21 @@ class _Handler(BaseHTTPRequestHandler):
                    Content_Disposition=f'attachment; filename="test_results.{kind}"')
 
     def _stream(self) -> None:
+        view = self.app.view
+        seq = 0
+        cursor = self.headers.get("Last-Event-ID", "").rsplit(":", 1)
+        if len(cursor) == 2 and cursor[0] == str(id(view)):
+            try:
+                seq = int(cursor[1])
+            except ValueError:
+                seq = 0
+            if seq > len(view.log.read_all()):
+                seq = 0
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        view, seq = None, 0
+        self.wfile.write(f"event: view\ndata: {json.dumps(view.label)}\n\n".encode())
         while True:
             if view is not self.app.view:
                 view, seq = self.app.view, 0
@@ -229,7 +240,9 @@ class _Handler(BaseHTTPRequestHandler):
             batch = view.log.read_after(seq, timeout=0.5)
             for item in batch:
                 seq = item["seq"]
-                self.wfile.write(f"data: {json.dumps(item)}\n\n".encode())
+                self.wfile.write(
+                    f"id: {id(view)}:{seq}\ndata: {json.dumps(item)}\n\n".encode()
+                )
             if not batch:
                 self.wfile.write(b": keep-alive\n\n")
             self.wfile.flush()

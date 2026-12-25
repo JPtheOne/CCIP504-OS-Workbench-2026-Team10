@@ -31,7 +31,9 @@ recorded separately, with a reason. The server listens on 127.0.0.1 only.
 - **Budget:** jobs wait on a condition variable until enough units are free. Requests
   above the total are rejected at submission. Units are released even if a job fails.
 - **Child process:** the parent sends two integers over a stdin pipe, reads the reply
-  over stdout and collects the exit code. A failed child fails only its own job.
+  over stdout and records the exit code and bounded stderr diagnostics. Startup errors
+  and timeouts are traced; timed-out children are killed and reaped. A failed child
+  fails only its own job.
 
 ## Benchmark comparison (T17)
 

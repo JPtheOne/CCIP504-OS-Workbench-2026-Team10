@@ -13,6 +13,7 @@ import sys
 def main() -> int:
     """Return the process exit code."""
     if os.environ.get("FAIL_MODE") == "1":
+        print("intentional failure requested by FAIL_MODE", file=sys.stderr)
         return 2
     a, b = map(int, sys.stdin.read().split())
     print(a + b)

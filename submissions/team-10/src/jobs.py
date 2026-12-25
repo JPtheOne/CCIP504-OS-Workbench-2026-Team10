@@ -109,24 +109,43 @@ def _child_sum(job: Job, ctx: JobContext, a: int, b: int, fail: bool) -> int:
     env = {key: value for key, value in os.environ.items() if key != "FAIL_MODE"}
     if fail:
         env["FAIL_MODE"] = "1"
-    child = subprocess.Popen(
-        [sys.executable, "-I", str(HELPER)], env=env, text=True,
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-    )
+    try:
+        child = subprocess.Popen(
+            [sys.executable, "-I", str(HELPER)], env=env, text=True,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+    except OSError as error:
+        diagnostic = str(error)[:500]
+        ctx.log.append("child_start_failed", job=job.id, parent_pid=os.getpid(),
+                       error=diagnostic)
+        raise ChildProcessError(f"helper failed to start: {diagnostic}") from error
+
     ctx.log.append("child_started", job=job.id, parent_pid=os.getpid(), child_pid=child.pid,
                    ipc="stdin/stdout pipes", sent=[a, b])
+    reply, stderr = "", ""
+    timed_out = False
     try:
-        reply, _ = child.communicate(f"{a} {b}\n", timeout=CHILD_TIMEOUT_S)
-    except subprocess.TimeoutExpired:
-        child.kill()
-        child.communicate()
-        raise ChildProcessError("helper timed out") from None
+        try:
+            reply, stderr = child.communicate(f"{a} {b}\n", timeout=CHILD_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            child.kill()
+            reply, stderr = child.communicate()
     finally:
-        # communicate() has waited for the child, so its status is collected.
+        if child.poll() is None:
+            child.kill()
+            child.communicate()
+        diagnostic = (stderr or "").strip()[:500]
         ctx.log.append("child_exited", job=job.id, child_pid=child.pid,
-                       exit_code=child.returncode)
+                       exit_code=child.returncode, timed_out=timed_out,
+                       stderr=diagnostic or None)
+    if timed_out:
+        raise ChildProcessError(f"helper timed out after {CHILD_TIMEOUT_S} seconds")
     if child.returncode != 0:
-        raise ChildProcessError(f"helper exited with code {child.returncode}")
+        message = f"helper exited with code {child.returncode}"
+        if diagnostic:
+            message += f": {diagnostic}"
+        raise ChildProcessError(message)
     ctx.log.append("child_reply", job=job.id, child_pid=child.pid, reply=int(reply))
     return int(reply)
 

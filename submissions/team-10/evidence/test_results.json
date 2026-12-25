@@ -16,7 +16,7 @@
         "completed"
       ],
       "ordered": true,
-      "run_ms": 250.7
+      "run_ms": 250.6
     },
     "passed": true,
     "trace_ref": "traces/T01.jsonl"
@@ -118,7 +118,7 @@
     "observed": {
       "blocked_s": 3.001,
       "wakeups_while_idle": 0,
-      "wakeup_delay_ms": 0.455
+      "wakeup_delay_ms": 0.235
     },
     "passed": true,
     "trace_ref": "traces/T07.jsonl"
@@ -237,7 +237,7 @@
         "AB"
       ],
       "locks_released": 40,
-      "slowest_round_s": 0.103,
+      "slowest_round_s": 0.14,
       "two_workers_each_round": true
     },
     "passed": true,
@@ -253,8 +253,8 @@
     "input": "Child job with 7 and 5",
     "expected": "Distinct PIDs, reply 12, exit code 0",
     "observed": {
-      "parent_pid": 11408,
-      "child_pid": 25244,
+      "parent_pid": 15924,
+      "child_pid": 13788,
       "reply": 12,
       "exit_code": 0,
       "ipc": "stdin/stdout pipes"
@@ -278,7 +278,8 @@
         0
       ],
       "first": "failed",
-      "first_error": "ChildProcessError: helper exited with code 2",
+      "first_error": "ChildProcessError: helper exited with code 2: intentional failure requested by FAIL_MODE",
+      "failure_stderr": "intentional failure requested by FAIL_MODE",
       "usage_after_failure": 0,
       "second": "completed",
       "second_reply": 12
@@ -326,26 +327,26 @@
         {
           "workers": 1,
           "trials": 3,
-          "median_elapsed_s": 3.0101,
-          "median_throughput_jobs_s": 3.987,
-          "median_mean_queue_wait_ms": 1379.55
+          "median_elapsed_s": 3.0102,
+          "median_throughput_jobs_s": 3.986,
+          "median_mean_queue_wait_ms": 1379.72
         },
         {
           "workers": 2,
           "trials": 3,
-          "median_elapsed_s": 1.5071,
-          "median_throughput_jobs_s": 7.962,
-          "median_mean_queue_wait_ms": 628.34
+          "median_elapsed_s": 1.5049,
+          "median_throughput_jobs_s": 7.974,
+          "median_mean_queue_wait_ms": 627.24
         },
         {
           "workers": 4,
           "trials": 3,
-          "median_elapsed_s": 0.7561,
-          "median_throughput_jobs_s": 15.871,
-          "median_mean_queue_wait_ms": 252.49
+          "median_elapsed_s": 0.753,
+          "median_throughput_jobs_s": 15.936,
+          "median_mean_queue_wait_ms": 251.24
         }
       ],
-      "explanation": "Median elapsed time fell from 3.01 s with 1 worker to 1.51 s with 2, because two waits overlap and 12 sequential waits become 6 waves. This shows overlapping waits, not CPU speedup."
+      "explanation": "Median elapsed time fell from 3.01 s with 1 worker to 1.50 s with 2, because two waits overlap and 12 sequential waits become 6 waves. This shows overlapping waits, not CPU speedup."
     },
     "passed": true,
     "trace_ref": "traces/T17.jsonl; traces/T17-2.jsonl; traces/T17-3.jsonl; traces/T17-4.jsonl; traces/T17-5.jsonl; traces/T17-6.jsonl; traces/T17-7.jsonl; traces/T17-8.jsonl; traces/T17-9.jsonl"
@@ -396,10 +397,10 @@
     "input": "A then B against B then A",
     "expected": "Timeout breaks the circular wait; common order lets both jobs finish",
     "observed": {
-      "timeouts": 1,
-      "blocked_ms": 226.9,
+      "timeouts": 2,
+      "blocked_ms": 212.5,
       "ordered_jobs_completed": 2,
-      "ordered_ms": 104.4
+      "ordered_ms": 101.1
     },
     "passed": true,
     "trace_ref": "traces/T20.jsonl"
@@ -425,33 +426,33 @@
         {
           "workers": 1,
           "trials": 3,
-          "median_elapsed_s": 3.0099,
+          "median_elapsed_s": 3.0096,
           "median_throughput_jobs_s": 3.987,
-          "median_mean_queue_wait_ms": 1379.69
+          "median_mean_queue_wait_ms": 1379.59
         },
         {
           "workers": 2,
           "trials": 3,
-          "median_elapsed_s": 1.5059,
-          "median_throughput_jobs_s": 7.969,
-          "median_mean_queue_wait_ms": 627.23
+          "median_elapsed_s": 1.5052,
+          "median_throughput_jobs_s": 7.972,
+          "median_mean_queue_wait_ms": 627.14
         },
         {
           "workers": 4,
           "trials": 3,
-          "median_elapsed_s": 0.7527,
-          "median_throughput_jobs_s": 15.943,
-          "median_mean_queue_wait_ms": 251.03
+          "median_elapsed_s": 0.7539,
+          "median_throughput_jobs_s": 15.918,
+          "median_mean_queue_wait_ms": 251.68
         },
         {
           "workers": 8,
           "trials": 3,
-          "median_elapsed_s": 0.5038,
-          "median_throughput_jobs_s": 23.819,
-          "median_mean_queue_wait_ms": 85.64
+          "median_elapsed_s": 0.5025,
+          "median_throughput_jobs_s": 23.881,
+          "median_mean_queue_wait_ms": 84.36
         }
       ],
-      "explanation": "Eight workers gave a 5.97x speedup. Twelve jobs on eight workers need two waves (8 + 4), so the ideal is 12 / 2 = 6x, not 8x; four workers are idle in the second wave, and dispatch adds a small overhead."
+      "explanation": "Eight workers gave a 5.99x speedup. Twelve jobs on eight workers need two waves (8 + 4), so the ideal is 12 / 2 = 6x, not 8x; four workers are idle in the second wave, and dispatch adds a small overhead."
     },
     "passed": true,
     "trace_ref": "traces/T21.jsonl; traces/T21-2.jsonl; traces/T21-3.jsonl; traces/T21-4.jsonl; traces/T21-5.jsonl; traces/T21-6.jsonl; traces/T21-7.jsonl; traces/T21-8.jsonl; traces/T21-9.jsonl; traces/T21-10.jsonl; traces/T21-11.jsonl; traces/T21-12.jsonl"
@@ -475,29 +476,29 @@
           "workload": "cpu",
           "workers": 1,
           "trials": 3,
-          "median_elapsed_s": 0.0783,
-          "median_process_cpu_s": 0.0781
+          "median_elapsed_s": 0.0395,
+          "median_process_cpu_s": 0.0469
         },
         {
           "workload": "cpu",
           "workers": 4,
           "trials": 3,
-          "median_elapsed_s": 0.0751,
-          "median_process_cpu_s": 0.0781
+          "median_elapsed_s": 0.0283,
+          "median_process_cpu_s": 0.0312
         },
         {
           "workload": "file_io",
           "workers": 1,
           "trials": 3,
-          "median_elapsed_s": 1.8433,
-          "median_process_cpu_s": 0.2812
+          "median_elapsed_s": 0.6313,
+          "median_process_cpu_s": 0.2656
         },
         {
           "workload": "file_io",
           "workers": 4,
           "trials": 3,
-          "median_elapsed_s": 0.3713,
-          "median_process_cpu_s": 0.3438
+          "median_elapsed_s": 0.1463,
+          "median_process_cpu_s": 0.1562
         }
       ],
       "note": "The process CPU clock advances in steps of about 16 ms on Windows."
@@ -538,6 +539,10 @@
     "observed": {
       "sums_of_12": 4,
       "exits_with_2": 2,
+      "failure_diagnostics": [
+        "intentional failure requested by FAIL_MODE",
+        "intentional failure requested by FAIL_MODE"
+      ],
       "states": [
         "completed",
         "failed",
@@ -547,7 +552,7 @@
         "completed"
       ],
       "usage_final": 0,
-      "elapsed_ms": 305.0
+      "elapsed_ms": 153.6
     },
     "passed": true,
     "trace_ref": "traces/T24.jsonl"
@@ -566,20 +571,20 @@
       "completed": 90,
       "before": {
         "samples": 5,
-        "mean_cpu_percent": 6.0,
-        "max_rss_mib": 31.55
+        "mean_cpu_percent": 7.8,
+        "max_rss_mib": 27.2
       },
       "during": {
-        "samples": 9,
-        "mean_cpu_percent": 98.9,
-        "max_rss_mib": 31.62
+        "samples": 2,
+        "mean_cpu_percent": 91.8,
+        "max_rss_mib": 27.25
       },
       "after": {
         "samples": 5,
-        "mean_cpu_percent": 15.0,
-        "max_rss_mib": 31.62
+        "mean_cpu_percent": 0.0,
+        "max_rss_mib": 27.25
       },
-      "elapsed_s": 1.2857,
+      "elapsed_s": 0.183,
       "note": "100 % CPU means one fully used core."
     },
     "passed": true,
