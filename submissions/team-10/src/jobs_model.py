@@ -7,8 +7,12 @@ Tests served: T01-T25 (all tests read these records).
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from enum import Enum
+
+# One monotonic, high-resolution clock for every timestamp in the system.
+clock = time.perf_counter
 
 
 class JobState(Enum):
