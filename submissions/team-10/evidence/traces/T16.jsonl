@@ -1,0 +1,25 @@
+{"seq": 1, "t": 568823.899483, "event": "run_started", "run": "T16", "workers": 3, "capacity": 100, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 568823.900976, "event": "queued", "job": "J0001", "type": "wait", "params": {"ms": 100, "units": 3, "gate": "hold"}, "priority": 0, "client_tag": "first", "queued": 1, "running": 0}
+{"seq": 3, "t": 568823.901267, "event": "dispatched", "job": "J0001", "worker": 2, "priority": 0, "client_tag": "first", "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 4, "t": 568823.901419, "event": "budget_acquired", "job": "J0001", "units": 3, "usage": 3, "total": 4}
+{"seq": 5, "t": 568823.901522, "event": "worker_blocked", "worker": 3}
+{"seq": 6, "t": 568823.901672, "event": "gate_wait", "job": "J0001", "gate": "hold"}
+{"seq": 7, "t": 568823.902109, "event": "worker_blocked", "worker": 1}
+{"seq": 8, "t": 568823.90231, "event": "queued", "job": "J0002", "type": "wait", "params": {"ms": 100, "units": 2}, "priority": 0, "client_tag": "second", "queued": 1, "running": 1}
+{"seq": 9, "t": 568823.902433, "event": "worker_woke", "worker": 3}
+{"seq": 10, "t": 568823.902502, "event": "dispatched", "job": "J0002", "worker": 3, "priority": 0, "client_tag": "second", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 11, "t": 568823.902606, "event": "budget_wait", "job": "J0002", "units": 2, "usage": 3, "total": 4}
+{"seq": 12, "t": 568823.902744, "event": "rejected", "reason": "impossible request: 5 units exceed the budget of 4", "type": "wait", "client_tag": "impossible"}
+{"seq": 13, "t": 568823.902863, "event": "gate_passed", "job": "J0001", "gate": "hold"}
+{"seq": 14, "t": 568824.003343, "event": "budget_released", "job": "J0001", "units": 3, "usage": 0, "total": 4}
+{"seq": 15, "t": 568824.003489, "event": "completed", "job": "J0001", "worker": 2, "result": "waited 100 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 16, "t": 568824.003636, "event": "worker_blocked", "worker": 2}
+{"seq": 17, "t": 568824.003716, "event": "budget_acquired", "job": "J0002", "units": 2, "usage": 2, "total": 4}
+{"seq": 18, "t": 568824.104049, "event": "budget_released", "job": "J0002", "units": 2, "usage": 0, "total": 4}
+{"seq": 19, "t": 568824.104138, "event": "completed", "job": "J0002", "worker": 3, "result": "waited 100 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 20, "t": 568824.104187, "event": "worker_blocked", "worker": 3}
+{"seq": 21, "t": 568824.104294, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 22, "t": 568824.104387, "event": "worker_woke", "worker": 3}
+{"seq": 23, "t": 568824.104527, "event": "worker_woke", "worker": 1}
+{"seq": 24, "t": 568824.104672, "event": "worker_woke", "worker": 2}
+{"seq": 25, "t": 568824.104889, "event": "stopped", "workers_joined": 3, "queued": 0, "running": 0}
