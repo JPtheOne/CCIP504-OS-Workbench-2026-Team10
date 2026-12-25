@@ -9,14 +9,17 @@ Status: interface stubs only. No behavior is implemented yet.
 
 ## Team
 
-Team code: team-10. Module owners are listed by role.
+Team code: team-10. Four members, one role each. Members are not named here because
+this repository is public.
 
-| Role | Modules |
-| --- | --- |
-| NUCLEO | `src/jobs_model.py`, `src/scheduler.py`, `src/eventlog.py` (interface) |
-| RECURSOS | `src/resources.py`, `src/eventlog.py` (persistence), `src/jobs.py` (wait, counter, file) |
-| PROCESOS | `src/server.py`, `src/jobs.py` (child, fail), `helper/child_sum.py` |
-| Observability | `src/testcenter.py` (TODO: assign to a team member) |
+| Role | Modules | Tests |
+| --- | --- | --- |
+| NUCLEO | `src/jobs_model.py`, `src/scheduler.py`, `src/eventlog.py` (interface) | T01-T10, T18 |
+| RECURSOS | `src/resources.py`, `src/eventlog.py` (persistence), `src/jobs.py` (wait, counter, file) | T11-T13, T16, T19, T20, T23 |
+| PROCESOS | `src/server.py` and browser interface, `src/jobs.py` (child, fail), `helper/child_sum.py` | T14, T15, T24 |
+| OBSERVABILIDAD | `src/testcenter.py`, `bench/`, result exports in `evidence/` | T17, T21, T22, T25 |
+
+Each member also chooses a different E26 experiment from T19-T25.
 
 ## Start
 
